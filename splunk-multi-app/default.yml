@@ -1,0 +1,6 @@
+splunk:
+  hec:
+    enable: true
+    ssl: false
+    port: 8088
+    token: 11111111-1111-1111-1111-111111111111
