@@ -1,0 +1,36 @@
+services:
+  splunk:
+    image: splunk/splunk:9.1.2
+    container_name: splunk
+    ports:
+      - "8000:8000"
+      - "8088:8088"
+    environment:
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      - SPLUNK_PASSWORD=Password123!
+    volumes:
+      - ./default.yml:/tmp/defaults/default.yml
+
+  checkout-service:
+    image: python:3.11-slim
+    container_name: checkout-service
+    depends_on:
+      - splunk
+    environment:
+      - SERVICE_NAME=checkout-service
+    volumes:
+      - ./app.py:/app.py
+    command: ["python", "/app.py"]
+
+  payment-service:
+    image: python:3.11-slim
+    container_name: payment-service
+    depends_on:
+      - splunk
+    environment:
+      - SERVICE_NAME=payment-service
+    volumes:
+      - ./app.py:/app.py
+    command: ["python", "/app.py"]
+
